@@ -66,3 +66,83 @@ body.modal-open{overflow:hidden}
 .achievement-card p{font-size:10px;line-height:1.6;color:#d0cbc1;margin:0;max-width:240px}
 @media(max-width:850px){.education-grid{grid-template-columns:repeat(2,1fr);gap:25px 16px}.education-card:nth-child(3){padding-left:0;border-left:0}.achievement-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.education-grid{grid-template-columns:1fr;gap:25px}.education-card,.education-card:nth-child(3){padding:0;border:0}.achievement-grid{grid-template-columns:1fr 1fr;gap:20px 14px}.achievement-card h3{font-size:15px}.achievement-card p{font-size:9px}.skill-tags span{font-size:8px;padding:9px}}
+
+/* Mobile layout safeguards */
+@media(max-width:600px){
+  .topbar{gap:10px;padding:0 5%}
+  .menu-toggle{width:44px;height:44px;display:grid;place-items:center;padding:0;cursor:pointer}
+  .menu-toggle svg{width:22px;height:22px}
+  .nav-links{position:absolute;top:58px;left:0;right:0;padding:14px 5% 18px;gap:0;border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(17,17,17,.14)}
+  .nav-links a{display:block;padding:12px 4px;border-bottom:1px solid rgba(17,17,17,.08);font-size:10px}
+  .nav-links a:last-child{border-bottom:0}
+  .nav-cta{margin-left:auto}
+  .hero-copy{min-height:430px;padding:34px 6% 18px}
+  .hero-title{font-size:clamp(54px,16.5vw,82px);line-height:.86;margin:10px 0 20px;overflow-wrap:anywhere}
+  .hero-intro{max-width:330px;font-size:12px}
+  .hero-actions{flex-wrap:wrap;gap:18px}
+  .hero-index{margin-top:26px}
+  .hero-art{min-height:380px}
+  .portrait{width:94%;left:3%;height:calc(95% - 78px);bottom:78px}
+  .art-caption{min-height:78px;font-size:clamp(42px,14vw,58px);padding:10px 16px 8px}
+  .art-caption small{font-size:7px}
+  .art-side{right:10px}
+  .section-pad{padding:34px 6%}
+  .section-heading{margin-bottom:22px}
+  .section-heading>div{min-width:0}
+  .section-heading .arrow-link{max-width:110px;white-space:normal;text-align:right;line-height:1.5}
+  .section-title{font-size:34px}
+  .body-copy{font-size:12px;line-height:1.75}
+  .about{gap:24px}
+  .education-card h3{font-size:17px}
+  .education-card p{font-size:11px}
+  .education-card small{font-size:8px}
+  .skill-tags{gap:7px}
+  .skill-tags span{line-height:1.25}
+  .skill-steps{padding-left:18px}
+  .skill-steps span{font-size:10px}
+  .project-image{height:auto;aspect-ratio:4/3;max-height:280px}
+  .project-meta{font-size:8px}
+  .achievement-grid{grid-template-columns:1fr}
+  .achievement-card h3{font-size:17px}
+  .achievement-card p{font-size:10px}
+  .contact-statement h2{font-size:clamp(48px,16vw,72px)}
+  .contact-details a,.contact-details span{overflow-wrap:anywhere}
+  .contact-form-wrap input,.contact-form-wrap textarea{font-size:16px}
+  .contact-form-wrap textarea{min-height:110px}
+  .contact-form-wrap form .button{width:100%;justify-content:center;min-height:48px}
+  .footer{gap:12px}
+  .footer p{line-height:1.5}
+  .footer div{row-gap:10px}
+  .project-modal-panel{max-height:calc(100dvh - 28px);overflow-y:auto}
+}
+
+@media(max-width:420px){
+  .brand{font-size:16px}
+  .nav-cta{padding:10px 11px;font-size:7px}
+  .nav-cta span{margin-left:7px}
+  .hero-copy{min-height:400px}
+  .hero-title{font-size:clamp(48px,16vw,64px)}
+  .hero-intro{max-width:290px}
+  .hero-actions{width:100%;gap:12px}
+  .hero-actions .button{padding:13px 14px}
+  .hero-index span:last-child{display:none}
+  .hero-art{min-height:330px}
+  .art-caption{font-size:clamp(38px,13vw,52px)}
+  .section-title{font-size:30px}
+  .section-heading .arrow-link{max-width:96px;font-size:7px}
+  .stats{grid-template-columns:1fr;gap:10px}
+  .stat{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}
+  .stat:first-child{border-top:0;padding-top:0}
+  .stat strong{min-width:70px}
+  .project-meta{align-items:flex-start}
+  .project-meta span{white-space:normal;text-align:right}
+  .mock-brand,.mock-web,.mock-editorial{max-width:82%;padding:14px}
+  .mock-brand strong{font-size:28px}
+  .mock-web strong{font-size:28px}
+  .mock-editorial strong{font-size:34px}
+  .skill-steps div{gap:12px}
+  .contact-statement,.contact-form-wrap{padding:36px 6%}
+  .contact-statement h2{font-size:48px}
+  .contact-details a,.contact-details span{font-size:8px}
+  .footer div{width:100%;justify-content:space-between}
+}

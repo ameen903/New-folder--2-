@@ -143,3 +143,4 @@ if (cursor && canTilt) {
     el.addEventListener('pointerleave', () => cursor.classList.remove('is-hovering'));
   });
 } else if (cursor) cursor.remove();
+       
