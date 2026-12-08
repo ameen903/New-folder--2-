@@ -34,7 +34,12 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape') setM
 window.matchMedia('(min-width: 851px)').addEventListener?.('change', event => { if (event.matches) setMenu(false); });
 
 // Scroll reveal with a safe fallback for browsers without IntersectionObserver.
-const revealItems = $$('.reveal, .skills, .about, .service-card, .project-card, .testimonial-label, .contact-form-wrap');
+const revealItems = $$('.reveal, .skills, .about, .service-card, .project-card, .testimonial-label, .contact-form-wrap, .achievement-card, .skill-tags span');
+revealItems.forEach(item => {
+  const siblings = item.parentElement ? $$(':scope > *', item.parentElement) : [];
+  const index = Math.max(0, siblings.indexOf(item));
+  item.style.setProperty('--reveal-delay', `${Math.min(index * 70, 280)}ms`);
+});
 if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -120,7 +125,7 @@ $('#contactForm')?.addEventListener('submit', event => {
 // Subtle tilt is limited to fine-pointer devices and disabled for reduced-motion users.
 const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (canTilt) {
-  $$('.hero-art, .service-card, .project-card, .stat').forEach(card => {
+  $$('.hero-art, .service-card, .education-card, .project-card, .stat').forEach(card => {
     card.addEventListener('pointermove', event => {
       const rect = card.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width - 0.5;
@@ -143,4 +148,73 @@ if (cursor && canTilt) {
     el.addEventListener('pointerleave', () => cursor.classList.remove('is-hovering'));
   });
 } else if (cursor) cursor.remove();
+
+// Hide the navigation while moving down, then bring it back while moving up.
+const topbar = $('.topbar');
+let previousScrollY = window.scrollY;
+let topbarTicking = false;
+function updateTopbar() {
+  if (topbar) {
+    const goingDown = window.scrollY > previousScrollY && window.scrollY > 120;
+    topbar.classList.toggle('nav-hidden', goingDown);
+  }
+  previousScrollY = window.scrollY;
+  topbarTicking = false;
+}
+window.addEventListener('scroll', () => {
+  if (!topbarTicking) {
+    window.requestAnimationFrame(updateTopbar);
+    topbarTicking = true;
+  }
+}, { passive: true });
+
+// Scroll-linked parallax keeps the hero image and graphic blocks moving independently.
+const heroArt = $('.hero-art');
+let parallaxTicking = false;
+function updateHeroParallax() {
+  if (heroArt && window.matchMedia('(min-width: 851px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const rect = heroArt.getBoundingClientRect();
+    if (rect.bottom > 0 && rect.top < window.innerHeight) {
+      const offset = Math.max(-80, Math.min(80, rect.top * -0.08));
+      heroArt.style.setProperty('--parallax-y', `${offset}px`);
+    }
+  }
+  parallaxTicking = false;
+}
+window.addEventListener('scroll', () => {
+  if (!parallaxTicking) {
+    window.requestAnimationFrame(updateHeroParallax);
+    parallaxTicking = true;
+  }
+}, { passive: true });
+updateHeroParallax();
+
+// Track the section most visible in the viewport.
+const navLinks = $$('#navLinks a');
+const navTargets = navLinks.map(link => $(link.getAttribute('href'))).filter(Boolean);
+if ('IntersectionObserver' in window) {
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+        });
+      }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+  navTargets.forEach(target => navObserver.observe(target));
+}
+
+// Very subtle magnetic motion for primary controls on fine-pointer devices.
+if (canTilt) {
+  $$('.button, .nav-cta').forEach(control => {
+    control.addEventListener('pointermove', event => {
+      const rect = control.getBoundingClientRect();
+      const x = event.clientX - rect.left - rect.width / 2;
+      const y = event.clientY - rect.top - rect.height / 2;
+      control.style.transform = `translate(${(x * 0.08).toFixed(1)}px, ${(y * 0.12).toFixed(1)}px)`;
+    });
+    control.addEventListener('pointerleave', () => { control.style.transform = ''; });
+  });
+}
        
